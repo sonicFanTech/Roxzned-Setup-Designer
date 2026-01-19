@@ -1,33 +1,57 @@
-## About 
-Roxzned Setup Designer is a Program Made in Pythin that let's you Design your own Custom Setup installer
+## Roxzned Setup Designer (v1) TEST BUILD
 
-## things that Roxzned has/can do
-1. Design custom settup installers, customize everthing
+## What this program does
+- Design a custom multi-page installer wizard (UI layout and basic behaviors).
+- Pack a folder of files into payload.zip.
+- Auto-generate:
+  1) Installer Python script (PySide6 GUI)
+  2) Uninstaller Python script
+- Preview-run the installer without building.
+- Optionally build EXE(s) using PyInstaller.
 
-things you can customize
-------------------------
-1. Change the color of the background
-2. set a image for every page, different image for every pag
-3. change Text Size/color/Fon
-4. POS of Every Object
-5. Add/Remove/rename pages
-6. Change the size of the installers Window
+Version 1 Scope (what's included)
+Designer
+- Page list: add/remove/rename pages
+- Page background color + optional page background image
+- Toolbox elements: Text(Label), Button, CheckBox, Image placeholder, Path Edit
+- Drag to move elements + resize from bottom-right corner
+- Properties panel for element (text, size, colors basic, action mapping)
+- Export generated scripts to files
 
-2. Button and Check Box Actions, you can set a action for a button or a Check ox
+## Actions
+- Buttons:
+  - Next page
+  - Back page
+  - Close
+  - Open URL
+  - Open "Set Path" dialog (usually for Path Edit)
+- Checkboxes:
+  - Enable/Disable another widget (by ID)
+  - Desktop shortcut (Windows)
+  - Start Menu shortcut (Windows)
+  - Launch app after install (Windows/macOS/Linux attempt)
 
-Button Actions: Back a page, Next page, close installer, open URL, open set path window
-Check Box Actions: Enable/Disable a Targed Object, Make Desktop shortcut, Make Start Menu Shortcut, run installed program after install is done
+## Installer Logic
+- Extracts payload.zip to chosen install directory
+- Writes uninstaller script to the install directory
+- (Windows) Creates a basic uninstall entry in HKCU uninstall registry key
+- Optional shortcuts based on checkbox states
 
-## list of Elements/Objects
+## PyInstaller build
+- Uses external 'pyinstaller' command if installed.
+- Adds payload.zip as bundled data.
 
-Text
-Button
-Check Box
-Edit Box
-image
-
-3. Auto Generates code for the custom installer, can run the Generated installer code without building it first, saves the Generated code in a TEMP File then runs it
-
-4. Built-in Pyinstaller Window for building custom installers
-
-there's more that this page can do, i just don't feel like listing everything ATM
+## Recommended workflow
+1) Create a new project
+2) Set Project Settings:
+   - Source folder (what you want installed)
+   - Main EXE relative path (for shortcut/launch), e.g. "MyApp.exe"
+   - Default install dir (optional)
+3) Design pages and put:
+   - Path Edit + its Set Path button
+   - Install button (set to Next and make last page do install)
+4) Click "Pack payload.zip"
+5) Click "Generate Code"
+6) Preview-run the installer
+7) Export scripts
+8) Build with PyInstaller (optional)
